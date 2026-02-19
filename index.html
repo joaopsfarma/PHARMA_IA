@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PharmaAI - Inteligência Clínica</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+      window.process = { env: { API_KEY: "" } };
+    </script>
+
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.42.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+      
+      body { 
+        font-family: 'Inter', sans-serif; 
+        background-color: #f8fafc;
+        background-image: 
+          radial-gradient(#e2e8f0 1px, transparent 1px),
+          radial-gradient(#e2e8f0 1px, transparent 1px);
+        background-size: 40px 40px;
+        background-position: 0 0, 20px 20px;
+      }
+
+      .clinical-shadow {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      }
+
+      .terminal-glow {
+        box-shadow: inset 0 0 50px rgba(16, 185, 129, 0.05);
+      }
+
+      /* Custom scrollbar para o terminal */
+      .custom-scroll::-webkit-scrollbar { width: 8px; }
+      .custom-scroll::-webkit-scrollbar-track { background: #0f172a; }
+      .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+      .custom-scroll::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+      #root:empty::before {
+        content: "INICIALIZANDO PHARMA-AI...";
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        color: #94a3b8;
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased h-screen overflow-hidden">
+    <div id="root" class="h-full"></div>
+
+    <script type="module">
+      // Usamos esm.sh/run como loader para converter JSX/TSX dinamicamente no navegador
+      import "https://esm.sh/run/index.tsx";
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
